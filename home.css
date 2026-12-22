@@ -1,0 +1,412 @@
+/* ---------- Home page layout (loads after styles.css) ---------- */
+/* Fonts come from styles.css (--font-body / --font-heading), except the name, which matches the blue lettering in home.png */
+
+:root {
+  --name-blue: #1a3b8f;   /* dark blue of the "lucy chen" lettering */
+  --font-name: Palatino, "Palatino Linotype", "Book Antiqua", "URW Palladio L", Georgia, serif;
+  --swipe-ms: 400ms;      /* home.js sets this from SWIPE_MS */
+
+  --home-col: 624px;      /* width of the centered column */
+  --hero-lh: 1.6;         /* line height of the intro text */
+  --work-cols: 1;         /* 1 = stacked cards, 2 = side by side */
+}
+
+/* ---------- Top: centered tabs ---------- */
+
+.home-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding: 32px var(--page-pad) 14px;   /* the first number is the space above the tabs */
+  /* a soft white fade so content doesn't run into the tabs as you scroll */
+  background: linear-gradient(#fff 70%, rgba(255, 255, 255, 0));
+}
+
+/* Undo the floating pill from styles.css: here it's just a row of tabs */
+.elevator-home {
+  position: static;
+  inset: auto;
+  width: auto;
+  max-width: none;
+  height: auto;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.elevator-home .track {
+  display: flex;
+  justify-content: center;
+  height: auto;
+  padding: 0;
+}
+
+.elevator-home .line {
+  gap: 4px;
+}
+
+/* No "+" between tabs */
+.elevator-home .line li + li::before {
+  content: none;
+}
+
+.elevator-home .stop {
+  padding: 7px 11px;
+  border-radius: 9px;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  text-transform: capitalize;
+  color: #8a8a8a;
+  transition: color 0.2s, background 0.2s;
+}
+
+.elevator-home .stop:hover {
+  color: var(--text);
+}
+
+/* The tab you're on gets a soft gray background */
+.elevator-home .stop.active {
+  background: #f0f0f0;
+  color: #333;
+}
+
+.elevator-home .dots {
+  display: none;
+}
+
+/* ---------- Page body: one centered column ---------- */
+/* Named home-main (not "home") because styles.css already uses .home for the lion image */
+
+.home-main {
+  width: min(calc(100% - var(--page-pad) * 2), var(--home-col));
+  margin: 0 auto;
+  padding-top: 170px;   /* space between the tabs and the lion */
+}
+
+/* ---------- Intro ---------- */
+
+.hero {
+  padding-bottom: 47px;
+  border-bottom: 1px solid #e3e3e3;   /* the divider line under the intro */
+}
+
+/* The lion: shows the top of home.png, so the "lucy chen" text under it is cropped out */
+.mascot {
+  width: 86px;
+  height: 65px;
+  margin-bottom: 23px;
+}
+
+.mascot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: filter 0.3s ease;
+}
+
+.mascot:hover img {
+  filter: grayscale(100%);
+}
+
+/* The name: bold serif in dark blue, styled after the lettering in home.png */
+.hero-name {
+  font-family: var(--font-name);
+  font-size: clamp(29px, 2.9vw, 39px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  word-spacing: 0.04em;
+  color: var(--name-blue);
+  margin-bottom: 14px;
+}
+
+/* Gray intro text */
+.hero-sub,
+.hero-line {
+  font-family: var(--font-heading);
+  font-size: clamp(16px, 1.1vw, 18px);
+  font-weight: 400;
+  line-height: var(--hero-lh);
+  color: var(--muted);
+}
+
+/* Keeps "curating fun experiences!" together: it never splits across two lines */
+.keep-together {
+  white-space: nowrap;
+}
+
+/* "Shanghai" and "Los Angeles": a small photo follows the cursor while you hover */
+.place {
+  white-space: nowrap;
+  cursor: default;
+  border-bottom: 1px dotted #b5b5b5;   /* a quiet hint that it's interactive */
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.place:hover,
+.place:focus-visible {
+  color: var(--line);
+  border-bottom-color: var(--line);
+  outline: none;
+}
+
+/* The mini photo: pinned to the screen, and home.js moves it with the cursor */
+.place-pic {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: 117px;           /* change this to make the photo bigger or smaller */
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 3px solid #fff;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity 0.2s ease;   /* only fades; home.js handles the movement */
+}
+
+.place:hover .place-pic,
+.place:focus-visible .place-pic {
+  opacity: 1;
+}
+
+/* "currently:" followed by a window that swipes up through its lines */
+.hero-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4em;
+}
+
+.now-label {
+  flex: none;
+}
+
+/* The window: as wide as the longest line, one line tall, hides everything outside it */
+.rotator {
+  display: inline-grid;
+  height: calc(var(--hero-lh) * 1em);
+  overflow: hidden;
+}
+
+/* All lines sit stacked in the same spot; only the active one is inside the window */
+.rot-item {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  transform: translateY(100%);                        /* waiting below the window */
+  transition: transform var(--swipe-ms) var(--ease);
+}
+
+.rot-item.is-active {
+  transform: translateY(0);                           /* in view */
+}
+
+.rot-item.is-leaving {
+  transform: translateY(-100%);                       /* swiped up and out */
+}
+
+/* ---------- Work ---------- */
+
+.work-section {
+  scroll-margin-top: 110px;
+  padding: 42px 0 78px;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #333;
+  margin-bottom: 26px;
+}
+
+.work-duo {
+  display: grid;
+  grid-template-columns: repeat(var(--work-cols), minmax(0, 1fr));
+  column-gap: 31px;
+  row-gap: 42px;
+}
+
+.proj {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+/* The big rounded box */
+.proj-media {
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.25s var(--ease), filter 0.2s;
+}
+
+.proj-media:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.06);
+}
+
+.proj-media:focus-visible {
+  outline: 2px solid var(--line);
+  outline-offset: 3px;
+}
+
+.proj-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Row under the box: logo, name, tags, and year on the right */
+.proj-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 8px;
+}
+
+.proj-icon {
+  display: block;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #efefef;
+  border: 1px solid #e3e3e3;
+}
+
+.proj-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.proj-name {
+  margin-right: 4px;
+  font-size: 17px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.proj-tag {
+  font-size: 13px;
+  line-height: 1;
+  color: var(--muted);
+  background: #efefef;
+  border-radius: 999px;
+  padding: 7px 12px;
+  white-space: nowrap;
+}
+
+.proj-meta {
+  margin-left: auto;
+  font-size: 14px;
+  color: #9a9a9a;
+  white-space: nowrap;
+}
+
+/* One bold line about the project */
+.proj-desc {
+  margin-top: 9px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.work-section .see-more-wrap {
+  margin-top: 36px;
+}
+
+/* "See more work" link, scaled to match */
+.work-section .see-more {
+  font-size: 18px;
+  gap: 8px;
+}
+
+/* ---------- Footer (full width, same as the sandbox page) ---------- */
+
+.home-footer {
+  margin: 64px var(--page-pad) 0;   /* spans from the left margin to the right margin */
+  padding: 28px 0 32px;
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 900px) {
+  .work-duo {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  .home-nav {
+    padding-top: 22px;
+  }
+
+  .elevator-home .stop {
+    padding: 7px 11px;
+    font-size: 13px;
+  }
+
+  .home-main {
+    padding-top: 118px;
+  }
+
+  .mascot {
+    width: 68px;
+    height: 51px;
+    margin-bottom: 18px;
+  }
+
+  .hero {
+    padding-bottom: 31px;
+  }
+
+  .work-section {
+    padding-top: 31px;
+  }
+
+  .place-pic {
+    width: 104px;
+  }
+
+  .proj-meta {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .home-footer {
+    margin-top: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proj-media,
+  .place,
+  .place-pic,
+  .mascot img,
+  .elevator-home .stop { transition: none; }
+
+  /* No swiping: just show the first line */
+  .rot-item { transition: none; }
+}

@@ -5,157 +5,177 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About | Lucy Chen</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="about.css">
 </head>
 <body>
 
-  <nav class="elevator" aria-label="Primary">
-    <div class="track">
-      <div class="rail"><div class="progress"></div></div>
-      <ul class="line">
-        <li style="--x: 26%">
-          <a class="stop" href="index.html#work">
-            <span class="btn">1</span><span class="label">work</span>
-          </a>
-        </li>
-        <li style="--x: 50%">
-          <a class="stop" href="index.html#creative">
-            <span class="btn">2</span><span class="label">creative</span>
-          </a>
-        </li>
-        <li style="--x: 74%">
-          <a class="stop active" href="about.html#about" aria-current="true">
-            <span class="btn">3</span><span class="label">about</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </nav>
+  <!-- Centered tabs at the top -->
+  <header class="about-nav">
+    <nav class="elevator elevator-about" aria-label="Primary">
+      <div class="track">
+        <!-- .rail, .btn and .dots are kept so about.js still finds them; the CSS hides them -->
+        <div class="rail"><div class="progress"></div></div>
+        <ul class="line">
+          <li>
+            <a class="stop" href="index.html#work">
+              <span class="btn">1</span><span class="label">work</span>
+            </a>
+          </li>
+          <li>
+            <a class="stop" href="sandbox.html">
+              <span class="btn">2</span><span class="label">sandbox</span>
+            </a>
+          </li>
+          <li>
+            <a class="stop active" href="about.html#about" aria-current="true">
+              <span class="btn">3</span><span class="label">about</span>
+            </a>
+          </li>
+        </ul>
+        <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
+    </nav>
+  </header>
 
-  <div class="page">
+  <main class="about-main">
 
-    <!-- Left column -->
-    <aside class="sidebar">
-      <a class="home-link" href="index.html#work" aria-label="Back to work">
-        <img class="home" src="home.png" alt="Lucy Chen">
-      </a>
+    <section id="about" class="about-section">
 
-      <p class="bio">
-        is a Shanghai and Los Angeles based designer interested in curating fun experiences!
-      </p>
+      <!-- Photo on the left, text on the right -->
+      <article class="ab-intro">
 
-      <div class="info">
-        <h3>@Haute Magazine</h3>
-        <p class="value">Creative Director</p>
+        <div class="photo ab-pic" data-caption="i love hiking and discovering nature in the la area"><img src="me.JPG" alt="Lucy Chen"></div>
+
+        <div class="ab-text">
+          <p class="eyebrow">Time in Shanghai: <span id="shanghai-time">--:--:--</span></p>
+          <h1 class="ab-title">Who am I?</h1>
+
+          <p>Taiwan-born and Shanghai-raised. I&rsquo;m currently pursuing a degree in Media Arts and Practice at the USC School of Cinematic Arts.</p>
+
+          <p>I love making fun and cute things! I first got into design when I picked up a pen in Procreate and started desginging graphics for my school&rsquo;s Varsity sports teams!</p>
+
+          <p>When I&rsquo;m not sitting at my laptop tinkering on Photoshop, I&rsquo;m listening to <a href="https://open.spotify.com/user/31yo3iihkqz5ebydixznpjqcdwim" target="_blank" rel="noopener noreferrer">corny romance songs</a>, <a href="https://hevy.com/user/tweedledee" target="_blank" rel="noopener noreferrer">lifting</a>, or rock climbing.</p>
+        </div>
+
+      </article>
+
+      <!-- Experiences + Communities: hover a role to show its photo in the gray box -->
+      <div class="experience">
+        <h2 class="exp-title">Experiences + Communities</h2>
+
+        <ul class="exp-list">
+          <li class="exp-item" data-target="haute" tabindex="0">
+            <span class="exp-name">Haute Magazine</span>
+            <span class="exp-role">Creative Director</span>
+          </li>
+          <li class="exp-item" data-target="adobe" tabindex="0">
+            <span class="exp-name">Adobe</span>
+            <span class="exp-role">Student Ambassador</span>
+          </li>
+          <li class="exp-item" data-target="trojan" tabindex="0">
+            <span class="exp-name">The Daily Trojan</span>
+            <span class="exp-role">Art and Design Director</span>
+          </li>
+          <li class="exp-item" data-target="sca" tabindex="0">
+            <span class="exp-name">USC SCA</span>
+            <span class="exp-role">Media Arts and Practice!</span>
+          </li>
+        </ul>
+
+        <!-- Change the src of each photo to your own file name -->
+        <div class="exp-preview">
+          <p class="exp-hint">Hover over a position &#11088;</p>
+          <img class="exp-img" data-for="haute"  src="haute.JPEG"  alt="Haute Magazine">
+          <img class="exp-img" data-for="adobe"  src="adobe.jpg"  alt="Adobe">
+          <img class="exp-img" data-for="trojan" src="dt.jpg" alt="The Daily Trojan">
+          <img class="exp-img" data-for="sca"    src="sca.jpeg"    alt="USC SCA">
+        </div>
       </div>
 
-      <div class="info">
-        <h3>@USC</h3>
-        <p class="value">Media Arts &amp; Tech!</p>
-      </div>
-    </aside>
+      <!-- Currently Consuming: tabs for books, music and films/shows -->
+      <div class="consuming">
+        <h2 class="cc-title">Currently Consuming</h2>
 
-    <!-- About content: text column | photos -->
-    <main class="content">
+        <div class="cc-panel">
+          <p class="cc-fav"><span class="cc-star" aria-hidden="true">&#9733;</span> - Favorites</p>
 
-      <section id="about" class="about-section">
-        <article class="about">
-
-          <div class="about-text">
-            <p class="eyebrow">Time in Shanghai: <span id="shanghai-time">--:--:--</span></p>
-            <h1 class="about-title">Who am I?</h1>
-
-            <p>Taiwan-born and Shanghai-raised. I&rsquo;m currently pursuing a degree in Media Arts and Practice at the USC School of Cinematic Arts.</p>
-
-            <p>I love making fun and cute things! I first got into design when I picked up a pen in Procreate and started desginging graphics for my school&rsquo;s Varsity sports teams!</p>
-
-            <p>When I&rsquo;m not sitting at my laptop tinkering on Photoshop, I&rsquo;m listening to <a href="https://open.spotify.com/user/31yo3iihkqz5ebydixznpjqcdwim" target="_blank" rel="noopener noreferrer">corny romance songs</a>, <a href="https://hevy.com/user/tweedledee" target="_blank" rel="noopener noreferrer">lifting</a>, or rock climbing.</p>
+          <div class="cc-tabs" role="tablist" aria-label="Currently consuming">
+            <button class="cc-tab active" type="button" role="tab" id="tab-books" aria-selected="true" aria-controls="panel-books" data-tab="books">Books <span class="cc-count">4</span></button>
+            <button class="cc-tab" type="button" role="tab" id="tab-music" aria-selected="false" aria-controls="panel-music" data-tab="music">Music <span class="cc-count">4</span></button>
+            <button class="cc-tab" type="button" role="tab" id="tab-films" aria-selected="false" aria-controls="panel-films" data-tab="films">Films/Shows <span class="cc-count">3</span></button>
           </div>
 
-          <!-- Photo placeholders. To use a real photo, put an <img> inside a box:
-               <div class="photo photo-a placeholder"><img src="about1.jpg" alt="Lucy Chen"></div> -->
-          <div class="about-photos">
-            <div class="photo photo-a" data-caption="i love hiking and discovering nature in the la area"><img src="me.JPG" alt="Lucy Chen"></div>
-            <div class="photo photo-b" data-caption="haute magazine launch party sp2026"><img src="haute.jpeg" alt="Haute Magazine"></div>
-            <div class="photo photo-c" data-caption="honored to have served as the head of design for descent magazine"><img src="descent.jpg" alt="Descent"></div>
-          </div>
-
-        </article>
-
-        <!-- Experiences + Communities: hover a role to show its photo in the gray box -->
-        <div class="experience">
-          <h2 class="exp-title">Experiences + Communities</h2>
-
-          <ul class="exp-list">
-            <li class="exp-item" data-target="haute" tabindex="0">
-              <span class="exp-name">Haute Magazine</span>
-              <span class="exp-role">Creative Director</span>
-            </li>
-            <li class="exp-item" data-target="adobe" tabindex="0">
-              <span class="exp-name">Adobe</span>
-              <span class="exp-role">Student Ambassador</span>
-            </li>
-            <li class="exp-item" data-target="trojan" tabindex="0">
-              <span class="exp-name">The Daily Trojan</span>
-              <span class="exp-role">Art and Design Director</span>
-            </li>
-            <li class="exp-item" data-target="sca" tabindex="0">
-              <span class="exp-name">USC SCA</span>
-              <span class="exp-role">Media Arts and Practice!</span>
-            </li>
+          <!-- To add a thumbnail, put an <img> inside an item (or add a new item):
+               <li class="cc-item"><img src="invisible-cities.jpg" alt="Invisible Cities"></li>
+               The numbers on the tabs update by themselves. -->
+          <ul class="cc-row" role="tabpanel" id="panel-books" aria-labelledby="tab-books">
+            <li class="cc-item"><img src="donna.jpg" alt="Donna book cover"></li>
+            <li class="cc-item"><img src="calvino.jpg" alt="Calvino book cover"></li>
+            <li class="cc-item"><img src="pachinko.jpg" alt="Pachinko book cover"></li>
+            <li class="cc-item"><img src="tsar.jpeg" alt="Tsar book cover"></li>
           </ul>
 
-          <!-- Change the src of each photo to your own file name -->
-          <div class="exp-preview">
-            <p class="exp-hint">Hover over a position &#11088;</p>
-            <img class="exp-img" data-for="haute"  src="launch.jpg"  alt="Haute Magazine">
-            <img class="exp-img" data-for="adobe"  src="adobe.jpg"  alt="Adobe">
-            <img class="exp-img" data-for="trojan" src="dt.jpg" alt="The Daily Trojan">
-            <img class="exp-img" data-for="sca"    src="sca.jpeg"    alt="USC SCA">
+          <ul class="cc-row cc-square" role="tabpanel" id="panel-music" aria-labelledby="tab-music" hidden>
+            <li class="cc-item"><img src="kel.jpg" alt="Kel album cover"></li>
+            <li class="cc-item"><img src="punisher.jpeg" alt="Punisher album cover"></li>
+            <li class="cc-item"><img src="dont.jpg" alt="Don't album cover"></li>
+            <li class="cc-item"><img src="hadestown.jpeg" alt="Hadestown album cover"></li>
+          </ul>
+
+          <ul class="cc-row" role="tabpanel" id="panel-films" aria-labelledby="tab-films" hidden>
+            <li class="cc-item"><img src="dune.jpeg" alt="Dune poster"></li>
+            <li class="cc-item"><img src="bob.jpeg" alt="Bob poster"></li>
+            <li class="cc-item"><img src="mob.jpeg" alt="Mob poster"></li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer (full width, like the other pages) -->
+  <footer class="footer footer-full">
+    <div class="footer-top">
+      <div class="footer-left">
+        <p class="footer-name">LUCY CHEN</p>
+        <p class="clock">
+          <svg class="sun" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <span class="clock-time" data-tz="America/Los_Angeles">--:--</span> Los Angeles, CA
+        </p>
+        <p class="clock">
+          <svg class="sun" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <span class="clock-time" data-tz="Asia/Shanghai">--:--</span> Shanghai, CN
+        </p>
+      </div>
+
+      <div class="footer-right">
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="index.html#work">Work</a>
+          <a href="sandbox.html">Sandbox</a>
+          <a href="about.html">About</a>
+        </nav>
+
+        <div class="footer-contact">
+          <p class="footer-chat">Let&rsquo;s be friends!</p>
+          <a class="footer-email" href="mailto:chenlucy@usc.edu">chenlucy@usc.edu</a>
+          <div class="socials">
+            <a href="https://www.linkedin.com/in/your-name" aria-label="LinkedIn" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="currentColor"/><circle cx="8" cy="8" r="1.5" fill="#fff"/><rect x="6.6" y="10.5" width="2.8" height="7" fill="#fff"/><path d="M11.2 10.5h2.7v1c.4-.7 1.3-1.2 2.4-1.2 2 0 2.7 1.3 2.7 3.2v4h-2.8v-3.5c0-.9-.3-1.5-1.1-1.5s-1.2.6-1.2 1.5v3.5h-2.7z" fill="#fff"/></svg>
+            </a>
+            <a href="https://www.instagram.com/your-handle" aria-label="Instagram" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>
+            </a>
           </div>
         </div>
-        <!-- Currently Consuming: tabs for books, music and films -->
-        <div class="consuming">
-          <h2 class="cc-title">Currently Consuming</h2>
+      </div>
+    </div>
 
-          <div class="cc-panel">
-            <p class="cc-fav"><span class="cc-star" aria-hidden="true">&#9733;</span> - Favorites</p>
-
-            <div class="cc-tabs" role="tablist" aria-label="Currently consuming">
-              <button class="cc-tab active" type="button" role="tab" id="tab-books" aria-selected="true" aria-controls="panel-books" data-tab="books">Books <span class="cc-count">4</span></button>
-              <button class="cc-tab" type="button" role="tab" id="tab-music" aria-selected="false" aria-controls="panel-music" data-tab="music">Music <span class="cc-count">4</span></button>
-              <button class="cc-tab" type="button" role="tab" id="tab-films" aria-selected="false" aria-controls="panel-films" data-tab="films">Films <span class="cc-count">2</span></button>
-            </div>
-
-            <!-- To add a thumbnail, put an <img> inside an item (or add a new item):
-                 <li class="cc-item"><img src="invisible-cities.jpg" alt="Invisible Cities"></li>
-                 The numbers on the tabs update by themselves. -->
-            <ul class="cc-row" role="tabpanel" id="panel-books" aria-labelledby="tab-books">
-              <li class="cc-item"></li>
-              <li class="cc-item"></li>
-              <li class="cc-item"></li>
-              <li class="cc-item"></li>
-            </ul>
-
-            <ul class="cc-row cc-square" role="tabpanel" id="panel-music" aria-labelledby="tab-music" hidden>
-              <li class="cc-item"></li>
-              <li class="cc-item"></li>
-              <li class="cc-item"></li>
-              <li class="cc-item"></li>
-            </ul>
-
-            <ul class="cc-row" role="tabpanel" id="panel-films" aria-labelledby="tab-films" hidden>
-              <li class="cc-item"></li>
-              <li class="cc-item"></li>
-            </ul>
-          </div>
-        </div>
-
-      </section>
-
-    </main>
-  </div>
+    <p class="footer-legal">&copy; 2026 LUCY CHEN &middot; MADE WITH LOVE AND K-TOWN MATCHAS</p>
+  </footer>
 
   <script src="about.js"></script>
+  <script src="footer.js"></script>
 
 </body>
 </html>

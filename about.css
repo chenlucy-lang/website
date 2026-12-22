@@ -1,0 +1,266 @@
+/* ---------- About page (loads after styles.css) ---------- */
+
+:root {
+  --about-col: 720px;   /* width of the centered column that holds everything (was 880px) */
+}
+
+/* ---------- Top: centered tabs ---------- */
+
+.about-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding: 32px var(--page-pad) 14px;
+  /* a soft white fade so content doesn't run into the tabs as you scroll */
+  background: linear-gradient(#fff 70%, rgba(255, 255, 255, 0));
+}
+
+/* Undo the floating pill from styles.css: here it's just a row of tabs */
+.elevator-about {
+  position: static;
+  inset: auto;
+  width: auto;
+  max-width: none;
+  height: auto;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.elevator-about .track {
+  display: flex;
+  justify-content: center;
+  height: auto;
+  padding: 0;
+}
+
+.elevator-about .line {
+  gap: 4px;
+}
+
+/* No "+" between tabs */
+.elevator-about .line li + li::before {
+  content: none;
+}
+
+.elevator-about .stop {
+  padding: 7px 11px;
+  border-radius: 9px;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  text-transform: capitalize;
+  color: #8a8a8a;
+  transition: color 0.2s, background 0.2s;
+}
+
+.elevator-about .stop:hover {
+  color: var(--text);
+}
+
+/* The tab you're on gets a soft gray background */
+.elevator-about .stop.active {
+  background: #f0f0f0;
+  color: #333;
+}
+
+.elevator-about .dots {
+  display: none;
+}
+
+/* ---------- One centered column ---------- */
+
+.about-main {
+  width: min(calc(100% - var(--page-pad) * 2), var(--about-col));
+  margin: 0 auto;
+  padding-top: 140px;   /* space between the tabs and the photo */
+}
+
+/* ---------- Intro: photo left, text right ---------- */
+
+.ab-intro {
+  display: grid;
+  grid-template-columns: 38.5% minmax(0, 1fr);
+  column-gap: 9%;
+  align-items: center;
+}
+
+.ab-pic {
+  aspect-ratio: 3 / 4;
+}
+
+.ab-text .eyebrow {
+  margin-bottom: 14px;
+}
+
+/* "Who am I?" heading: smaller than before */
+.ab-title {
+  font-size: clamp(22px, 2.2vw, 28px);   /* was clamp(26px, 2.6vw, 34px) */
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #333;
+  margin-bottom: 22px;
+}
+
+/* The paragraphs: smaller than before */
+.ab-text p:not(.eyebrow) {
+  font-size: 14px;   /* was 16px */
+  line-height: 1.65;
+  color: var(--muted);
+  margin-bottom: 1.4em;
+}
+
+.ab-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* Links in the text: same color, underlined, blue on hover */
+.ab-text a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.ab-text a:hover {
+  color: var(--line);
+}
+
+/* ---------- Experiences + Communities ---------- */
+
+/* List on the left, hover photo on the right, both inside the column */
+.experience {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  column-gap: 32px;
+  margin-top: 88px;
+}
+
+.exp-title {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #333;
+  margin-bottom: 18px;
+}
+
+.exp-list {
+  margin-right: 0;
+  border-top: 1px solid #e3e3e3;
+}
+
+.exp-item {
+  padding: 18px 0;
+  border-bottom: 1px solid #e3e3e3;
+  font-size: 14px;
+}
+
+.exp-name {
+  font-weight: 500;
+  color: #333;
+}
+
+.exp-role {
+  font-size: 13px;
+}
+
+.exp-preview {
+  margin: 0;
+  aspect-ratio: 4 / 3;
+}
+
+.exp-hint {
+  font-size: 12px;
+}
+
+/* ---------- Currently Consuming ---------- */
+
+.consuming {
+  max-width: none;
+  margin-top: 88px;
+  margin-bottom: 72px;
+}
+
+.cc-title {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #333;
+  margin-bottom: 18px;
+}
+
+.cc-panel {
+  padding: 0;
+}
+
+.cc-fav {
+  font-size: 13px;
+}
+
+.cc-tab {
+  font-size: 14px;
+}
+
+/* Four covers per row, filling the column */
+.cc-row {
+  gap: 14px;
+}
+
+.cc-item {
+  width: calc((100% - 42px) / 4);
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 800px) {
+  .about-nav {
+    padding-top: 22px;
+  }
+
+  .elevator-about .stop {
+    font-size: 13px;
+  }
+
+  .about-main {
+    padding-top: 100px;
+  }
+
+  .ab-intro {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+
+  .experience {
+    grid-template-columns: 1fr;
+    margin-top: 64px;
+  }
+
+  .exp-list,
+  .exp-preview {
+    grid-column: 1;
+  }
+
+  .exp-preview {
+    margin-top: 24px;
+  }
+
+  .consuming {
+    margin-top: 64px;
+  }
+
+  .cc-row {
+    gap: 12px;
+  }
+
+  .cc-item {
+    width: calc(50% - 6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .elevator-about .stop { transition: none; }
+}
