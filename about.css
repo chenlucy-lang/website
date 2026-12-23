@@ -131,6 +131,43 @@
   color: var(--line);
 }
 
+/* ---------- Hover photo: "driving around Los Santos in GTA V" ---------- */
+
+/* The words: a solid underline like the links, blue on hover */
+.place {
+  text-decoration: underline;   /* solid, same as the links (was a dotted border) */
+  transition: color 0.2s;
+}
+
+.place:hover,
+.place:focus-visible {
+  color: var(--line);
+  outline: none;
+}
+
+/* The mini photo: pinned to the screen, and hover-pic.js moves it with the cursor */
+.place-pic {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: 117px;           /* change this to make the photo bigger or smaller */
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 3px solid #fff;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity 0.2s ease;   /* only fades; hover-pic.js handles the movement */
+}
+
+.place:hover .place-pic,
+.place:focus-visible .place-pic {
+  opacity: 1;
+}
+
 /* ---------- Experiences + Communities ---------- */
 
 /* List on the left, hover photo on the right, both inside the column */
@@ -234,6 +271,10 @@
     row-gap: 32px;
   }
 
+  .place-pic {
+    width: 104px;
+  }
+
   .experience {
     grid-template-columns: 1fr;
     margin-top: 64px;
@@ -262,5 +303,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .elevator-about .stop { transition: none; }
+  .elevator-about .stop,
+  .place,
+  .place-pic { transition: none; }
 }

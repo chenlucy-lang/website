@@ -1,0 +1,281 @@
+/* ---------- Project page (loads after styles.css) ---------- */
+
+:root {
+  --pj-col: 520px;          /* width of the center column */
+  --pj-gray: #d9d9d9;       /* color of the image placeholders */
+  --name-blue: #1a3b8f;     /* same blue as "lucy chen" on the home page */
+}
+
+/* ---------- Top: centered tabs ---------- */
+
+.pj-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding: 32px var(--page-pad) 14px;
+  /* a soft white fade so content doesn't run into the tabs as you scroll */
+  background: linear-gradient(#fff 70%, rgba(255, 255, 255, 0));
+}
+
+/* Undo the floating pill from styles.css: here it's just a row of tabs */
+.elevator-pj {
+  position: static;
+  inset: auto;
+  width: auto;
+  max-width: none;
+  height: auto;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.elevator-pj .track {
+  display: flex;
+  justify-content: center;
+  height: auto;
+  padding: 0;
+}
+
+.elevator-pj .line {
+  gap: 4px;
+}
+
+/* No "+" between tabs */
+.elevator-pj .line li + li::before {
+  content: none;
+}
+
+.elevator-pj .stop {
+  padding: 7px 11px;
+  border-radius: 9px;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  text-transform: capitalize;
+  color: #8a8a8a;
+  transition: color 0.2s, background 0.2s;
+}
+
+.elevator-pj .stop:hover {
+  color: var(--text);
+}
+
+/* The tab you're on gets a soft gray background */
+.elevator-pj .stop.active {
+  background: #f0f0f0;
+  color: #333;
+}
+
+/* ---------- Layout: section list | case study | (empty) ---------- */
+
+.pj-main {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    min(var(--pj-col), calc(100% - var(--page-pad) * 2))
+    minmax(0, 1fr);
+  padding-top: 150px;   /* space between the tabs and the title */
+}
+
+/* ---------- Left: section list ---------- */
+
+.pj-side {
+  grid-column: 1;
+  justify-self: end;
+  align-self: start;
+  position: sticky;
+  top: 140px;
+  width: 150px;
+  margin-right: 37px;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.pj-toc ul {
+  list-style: none;
+}
+
+.pj-toc li {
+  margin-bottom: 14px;
+}
+
+.pj-toc a {
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.2s, opacity 0.2s;
+}
+
+.pj-toc a:hover {
+  opacity: 0.55;
+}
+
+/* The section you're reading: bold and blue, no underline */
+.pj-toc a.active {
+  color: var(--name-blue);
+  font-weight: 700;
+}
+
+.pj-toc a.active:hover {
+  opacity: 1;
+}
+
+.pj-toc a:focus-visible,
+.pj-back:focus-visible {
+  outline: 2px solid var(--line);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* The three gray dots are gone */
+.pj-dots {
+  display: none;
+}
+
+.pj-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.pj-back:hover {
+  opacity: 0.55;
+}
+
+/* ---------- Center: the case study ---------- */
+
+.pj-content {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.pj-title {
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 18px;
+}
+
+.pj-lead {
+  font-size: 14px;
+  line-height: 1.45;
+  margin-bottom: 30px;
+}
+
+/* Role / Timeline / Tools in a row */
+.pj-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 48px;
+  margin-bottom: 36px;
+}
+
+/* The labels are bold */
+.pj-meta dt {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.pj-meta dd {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Gray image placeholders (swap for a real <img class="pj-media"> later) */
+.pj-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 28 / 15;
+  object-fit: cover;
+  background: var(--pj-gray);
+}
+
+/* ---------- Sections ---------- */
+
+.pj-section {
+  scroll-margin-top: 110px;
+  padding-top: 44px;
+}
+
+.pj-section h2 {
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+
+.pj-section p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.pj-section .pj-media {
+  margin-bottom: 8px;
+}
+
+.pj-section:last-of-type {
+  padding-bottom: 40px;
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 900px) {
+  .pj-nav {
+    padding-top: 22px;
+  }
+
+  .elevator-pj .stop {
+    font-size: 13px;
+  }
+
+  /* One column: the section list becomes a row above the title */
+  .pj-main {
+    display: block;
+    width: calc(100% - var(--page-pad) * 2);
+    margin: 0 auto;
+    padding-top: 110px;
+  }
+
+  .pj-side {
+    position: static;
+    width: auto;
+    margin: 0 0 36px;
+  }
+
+  .pj-toc ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+  }
+
+  .pj-toc li {
+    margin-bottom: 0;
+  }
+
+  .pj-back {
+    margin-top: 18px;
+  }
+
+  .pj-title {
+    font-size: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .elevator-pj .stop,
+  .pj-toc a { transition: none; }
+}
