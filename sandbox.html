@@ -37,23 +37,64 @@
   <main class="sand-main">
     <h1 class="sr-only">Sandbox</h1>
 
-    <!-- One continuous layout. To use a real photo, swap a blue placeholder for:
-         <a class="cell t1" href="#"><img src="your-photo.jpg" alt="Describe it"></a>
-         Keep that tile's t1 to t11 class, since it sets where the photo sits and how big it is. -->
+    <!-- One continuous layout. Each tile has a "name · medium" label in its bottom-left corner.
+         Tiles 2 to 11 are placeholders for now: change the text inside <span class="cell-label">.
+         To turn another tile into a gallery, copy tile 1 below, change its class (t2, t3...),
+         and edit data-slides, data-title and data-caption. -->
     <div class="sand-panel">
-      <div class="cell t1 placeholder"></div>
-      <div class="cell t2 placeholder"></div>
-      <div class="cell t3 placeholder"></div>
-      <div class="cell t4 placeholder"></div>
-      <div class="cell t5 placeholder"></div>
-      <div class="cell t6 placeholder"></div>
-      <div class="cell t7 placeholder"></div>
-      <div class="cell t8 placeholder"></div>
-      <div class="cell t9 placeholder"></div>
-      <div class="cell t10 placeholder"></div>
-      <div class="cell t11 placeholder"></div>
+
+      <!-- Tile 1: opens a viewer with motion.mov (looping), back.jpg and group.jpg.
+           data-slides is the list of files, in order. Videos (.mov .mp4 .webm) and photos both work. -->
+      <button class="cell t1 has-photo" type="button"
+              data-gallery
+              data-title="Figma Motion Workshop"
+              data-slides="motion.mov, back.jpg, group.jpg"
+              data-caption="Figma Motion Graphics workshop held in collaboration with Figma and multiple creative orgs here at USC!"
+              aria-label="Open gallery: Figma Motion Workshop">
+        <img src="motion.jpg" alt="Figma Motion Graphics workshop">
+        <span class="cell-badge" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg>
+        </span>
+        <span class="cell-label">Figma Motion Workshop &middot; Motion Graphics</span>
+      </button>
+
+      <div class="cell t2 placeholder"><span class="cell-label">Name &middot; Medium</span></div>
+      <div class="cell t3 placeholder"><span class="cell-label">Name &middot; Medium</span></div>
+      <div class="cell t4 placeholder"><span class="cell-label">Name &middot; Medium</span></div>
+      <div class="cell t5 placeholder"><span class="cell-label">Name &middot; Medium</span></div>
+      <div class="cell t6 placeholder"><span class="cell-label">Name &middot; Medium</span></div>
+      <div class="cell t7 placeholder"><span class="cell-label">Name &middot; Medium</span></div>
+      <div class="cell t8 placeholder"><span class="cell-label">Name &middot; Medium</span></div>
+      <div class="cell t9 placeholder"><span class="cell-label">Name &middot; Medium</span></div>
+      <div class="cell t10 placeholder"><span class="cell-label">Name &middot; Medium</span></div>
+      <div class="cell t11 placeholder"><span class="cell-label">Name &middot; Medium</span></div>
     </div>
   </main>
+
+  <!-- The viewer that opens when you click a gallery tile -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project gallery" hidden>
+    <button class="lb-close" type="button" aria-label="Close gallery">
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 1.5l11 11M12.5 1.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </button>
+
+    <button class="lb-nav lb-prev" type="button" aria-label="Previous">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7.5 3.5L3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <div class="lb-stage">
+      <video class="lb-video" muted loop autoplay playsinline hidden></video>
+      <img class="lb-img" alt="" hidden>
+    </div>
+
+    <button class="lb-nav lb-next" type="button" aria-label="Next">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5L13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <div class="lb-foot">
+      <p class="lb-caption"></p>
+      <p class="lb-count" aria-live="polite"></p>
+    </div>
+  </div>
 
   <!-- Footer (full width: this page has no sidebar) -->
   <footer class="footer footer-full">
@@ -95,6 +136,7 @@
     <p class="footer-legal">&copy; 2026 LUCY CHEN &middot; MADE WITH LOVE AND K-TOWN MATCHAS</p>
   </footer>
 
+  <script src="sandbox.js"></script>
   <script src="footer.js"></script>
 
 </body>
