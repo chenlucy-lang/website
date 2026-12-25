@@ -101,13 +101,78 @@
   filter: brightness(1.08);
 }
 
-/* A real photo fills its tile */
-.cell img {
+/* A real photo or video fills its tile */
+.cell img,
+.cell video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* A tile that opens a gallery is a button: strip the default button look */
+button.cell {
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #e9e9e9;   /* shows for a moment while the photo loads */
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cell:focus-visible {
+  outline: 2px solid var(--line);
+  outline-offset: 3px;
+}
+
+/* "name · medium" in the bottom-left corner of every tile */
+.cell-label {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  z-index: 2;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+/* A soft dark fade at the bottom of photo and video tiles, so the label stays readable */
+.cell.has-photo::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 42%;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+
+/* Small play icon in the top-right corner of tiles that open a gallery */
+.cell-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #222;
+  pointer-events: none;
 }
 
 /* Where each photo sits: "column start / span how many columns" and "row start / span how many rows".
@@ -128,6 +193,114 @@
 .t10 { grid-column: 1 / span 3;  grid-row: 13 / span 4; }
 .t11 { grid-column: 4 / span 5;  grid-row: 15 / span 2; }
 
+/* ---------- Gallery viewer (opens when you click a gallery tile) ---------- */
+
+/* Makes the HTML "hidden" attribute win over the display rules below, so the viewer stays closed
+   until you click a tile */
+.lightbox[hidden],
+.lightbox [hidden] {
+  display: none !important;
+}
+
+body.lb-lock {
+  overflow: hidden;   /* the page doesn't scroll behind the viewer */
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding: 72px 96px 28px;
+  background: rgba(255, 255, 255, 0.97);
+  animation: lb-in 0.25s ease;
+}
+
+@keyframes lb-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* The picture or video, centered and never bigger than the screen */
+.lb-stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.lb-video,
+.lb-img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 240px);
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+/* Caption: the same text under every slide */
+.lb-foot {
+  max-width: 640px;
+  margin: 22px auto 0;
+  text-align: center;
+}
+
+.lb-caption {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.lb-count {
+  margin-top: 10px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: #9a9a9a;
+}
+
+/* Close button (top right) and previous / next arrows (left and right) */
+.lb-close,
+.lb-nav {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e0e0e0;
+  border-radius: 50%;
+  background: #fff;
+  color: #222;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.lb-close:hover,
+.lb-nav:hover {
+  background: #f3f3f3;
+  border-color: #cfcfcf;
+}
+
+.lb-close:focus-visible,
+.lb-nav:focus-visible {
+  outline: 2px solid var(--line);
+  outline-offset: 3px;
+}
+
+.lb-close {
+  top: 24px;
+  right: 28px;
+  width: 40px;
+  height: 40px;
+}
+
+.lb-nav {
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translateY(-50%);
+}
+
+.lb-prev { left: 28px; }
+.lb-next { right: 28px; }
+
 /* ---------- Smaller screens ---------- */
 
 @media (max-width: 800px) {
@@ -146,9 +319,52 @@
   .sand-main {
     padding-top: 100px;
   }
+
+  .cell-label {
+    left: 8px;
+    right: 8px;
+    bottom: 7px;
+    font-size: 10px;
+  }
+
+  .cell-badge {
+    top: 8px;
+    right: 8px;
+    width: 22px;
+    height: 22px;
+  }
+
+  .lightbox {
+    padding: 64px 16px 20px;
+  }
+
+  .lb-video,
+  .lb-img {
+    max-height: calc(100vh - 220px);
+  }
+
+  .lb-close {
+    top: 14px;
+    right: 14px;
+  }
+
+  .lb-nav {
+    top: auto;
+    bottom: 96px;
+    transform: none;
+    width: 38px;
+    height: 38px;
+  }
+
+  .lb-prev { left: 12px; }
+  .lb-next { right: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .cell,
-  .elevator-sand .stop { transition: none; }
+  .elevator-sand .stop,
+  .lb-close,
+  .lb-nav { transition: none; }
+
+  .lightbox { animation: none; }
 }
