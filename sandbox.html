@@ -38,9 +38,11 @@
     <h1 class="sr-only">Sandbox</h1>
 
     <!-- One continuous layout. Each tile has a "name · medium" label in its bottom-left corner.
-         Tiles 6 to 11 are placeholders for now: change the text inside <span class="cell-label">.
-         To turn another tile into a gallery, copy tile 1, 2, 4 or 5 below, change its class (t6, t7...),
-         and edit data-slides, data-title and data-caption. -->
+         Tiles 9 to 11 are placeholders for now: change the text inside <span class="cell-label">.
+         To turn another tile into a gallery, copy any gallery tile below, change its class (t9, t10...),
+         and edit data-slides, data-title and data-caption.
+         For a different caption on each slide, add data-captions with one caption per slide, separated by |
+         For a video with sound, add the word data-sound to the tile (the viewer then shows a sound button) -->
     <div class="sand-panel">
 
       <!-- Tile 1: opens a viewer with motion.mov (looping), back.jpg and group.jpg.
@@ -69,7 +71,18 @@
         <span class="cell-label">Digital Supernovas &middot; HTML</span>
       </button>
 
-      <div class="cell t3 placeholder"><span class="cell-label">Name &middot; Medium</span></div>
+      <!-- Tile 3: 15.jpg is the thumbnail and the first slide. Then 10.mp4, 25.JPG and 9.JPG.
+           data-captions has one caption per slide, in the same order, separated by |
+           (slide 1 says "New York!", the other three share the Huntington caption) -->
+      <button class="cell t3 has-photo" type="button"
+              data-gallery
+              data-title="Photos"
+              data-slides="15.jpg, 10.mp4, 25.JPG, 9.JPG"
+              data-captions="New York!|Taking a walk in the Garden of Flowing Fragrance.|Taking a walk in the Garden of Flowing Fragrance.|Taking a walk in the Garden of Flowing Fragrance."
+              aria-label="Open gallery: Photos">
+        <img src="15.jpg" alt="Photo of New York">
+        <span class="cell-label">Photos &middot; Fuji XT50</span>
+      </button>
 
       <!-- Tile 4: eusexua.png, opens in the viewer with its caption -->
       <button class="cell t4 has-photo" type="button"
@@ -93,9 +106,42 @@
         <span class="cell-label">Kace Tea &middot; Procreate</span>
       </button>
 
-      <div class="cell t6 placeholder"><span class="cell-label">Name &middot; Medium</span></div>
-      <div class="cell t7 placeholder"><span class="cell-label">Name &middot; Medium</span></div>
-      <div class="cell t8 placeholder"><span class="cell-label">Name &middot; Medium</span></div>
+      <!-- Tile 6: red.png is the thumbnail and the first slide, then 19.png and 34.jpg.
+           All three slides share the one caption -->
+      <button class="cell t6 has-photo" type="button"
+              data-gallery
+              data-title="Daily Trojan"
+              data-slides="red.png, 19.png, 34.jpg"
+              data-caption="Drawings from my time as an artist in the Daily Trojan @ USC!"
+              aria-label="Open gallery: Daily Trojan">
+        <img src="red.png" alt="Illustration for the Daily Trojan">
+        <span class="cell-label">Daily Trojan &middot; Illustration</span>
+      </button>
+
+      <!-- Tile 7: butterfly.mp4 plays silently on a loop right in the tile, and opens in the viewer when clicked -->
+      <button class="cell t7 has-photo" type="button"
+              data-gallery
+              data-title="iDENtity"
+              data-slides="butterfly.mp4"
+              data-caption="Social media graphics for a Media Arts and Practice senior thesis projects (currently in the works)!"
+              aria-label="Open gallery: iDENtity">
+        <video src="butterfly.mp4" muted loop autoplay playsinline preload="auto" aria-hidden="true"></video>
+        <span class="cell-label">iDENtity &middot; Blender &amp; Javascript</span>
+      </button>
+
+      <!-- Tile 8: NYC.mp4 plays silently in the tile. In the viewer it starts muted, and the
+           "Sound off" button (top left) turns the audio on. data-sound is what adds that button -->
+      <button class="cell t8 has-photo" type="button"
+              data-gallery
+              data-sound
+              data-title="A Love Letter to NYC"
+              data-slides="NYC.mp4"
+              data-caption="No better way to spend Thanksgiving than in New York City!"
+              aria-label="Open gallery: A Love Letter to NYC">
+        <video src="NYC.mp4" muted loop autoplay playsinline preload="auto" aria-hidden="true"></video>
+        <span class="cell-label">A Love Letter to NYC &middot; Adobe Premiere</span>
+      </button>
+
       <div class="cell t9 placeholder"><span class="cell-label">Name &middot; Medium</span></div>
       <div class="cell t10 placeholder"><span class="cell-label">Name &middot; Medium</span></div>
       <div class="cell t11 placeholder"><span class="cell-label">Name &middot; Medium</span></div>
@@ -106,6 +152,13 @@
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project gallery" hidden>
     <button class="lb-close" type="button" aria-label="Close gallery">
       <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 1.5l11 11M12.5 1.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </button>
+
+    <!-- Sound button: only shows for videos that have sound (tiles marked data-sound) -->
+    <button class="lb-sound" type="button" aria-pressed="false" aria-label="Turn sound on" hidden>
+      <svg class="snd-off" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6v4h2.6L8.5 12.6V3.4L5.1 6z" fill="currentColor"/><path d="M11 6l3.5 4M14.5 6L11 10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      <svg class="snd-on" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6v4h2.6L8.5 12.6V3.4L5.1 6z" fill="currentColor"/><path d="M10.8 5.7a3.4 3.4 0 010 4.6M12.6 3.9a6 6 0 010 8.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      <span class="lb-sound-text">Sound off</span>
     </button>
 
     <button class="lb-nav lb-prev" type="button" aria-label="Previous">
@@ -139,6 +192,7 @@
         <p class="clock">
           <svg class="sun" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <span class="clock-time" data-tz="Asia/Shanghai">--:--</span> Shanghai, CN
+        </p>
       </div>
 
       <div class="footer-right">
