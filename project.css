@@ -202,6 +202,24 @@
   background: var(--pj-gray);
 }
 
+/* Show the whole image at its own shape, with no cropping */
+.pj-media.pj-media-full {
+  height: auto;
+  aspect-ratio: auto;
+  background: none;
+}
+
+/* Small monospace caption under an image */
+.pj-section p.pj-caption {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: #666;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
 /* ---------- Sections ---------- */
 
 .pj-section {
@@ -229,6 +247,112 @@
 
 .pj-section:last-of-type {
   padding-bottom: 40px;
+}
+
+/* ---------- Bulleted list ---------- */
+
+.pj-bullets {
+  margin: -12px 0 28px;     /* pulls the list closer to the paragraph */
+  padding-left: 18px;       /* room for the bullets */
+  font-size: 14px;          /* matches the paragraph */
+  line-height: 1.6;
+}
+
+.pj-bullets li {
+  margin-bottom: 8px;
+}
+
+/* ---------- Pain points ---------- */
+
+.pj-label {
+  font-size: 12px;
+  font-weight: 700;          /* matches Role / Timeline / Tools */
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.pj-pains {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+  list-style: none;
+}
+
+.pj-pains li {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  padding: 10px;
+  background: #fafafa;
+  border: 1px solid #e3e3e3;   /* same border as your work cards */
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+  text-transform: uppercase;
+  color: #555;
+}
+
+@media (max-width: 500px) {
+  .pj-pains {
+    grid-template-columns: 1fr;
+  }
+
+  .pj-pains li {
+    aspect-ratio: 3 / 1;     /* shorter boxes when stacked */
+  }
+}
+
+/* ---------- Side nav: collapsible projects ---------- */
+
+.pj-section .pj-project {
+  scroll-margin-top: 110px;
+  font-size: 28px;
+  margin-bottom: 24px;
+}
+
+.pj-toc .pj-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 0;            /* collapsed until you hover */
+  overflow: hidden;
+  opacity: 0;
+  padding-left: 12px;       /* the indent */
+  transition: max-height 0.3s var(--ease), opacity 0.2s, padding 0.3s;
+}
+
+.pj-toc .pj-sub li {
+  margin-bottom: 0;
+}
+
+/* Open on hover, or when tabbing through with the keyboard */
+.pj-group:hover .pj-sub,
+.pj-group:has(:focus-visible) .pj-sub {
+  max-height: 160px;
+  opacity: 1;
+  padding-top: 10px;
+}
+
+/* The project you're reading stays highlighted while collapsed */
+.pj-group:has(.pj-sub a.active) > a {
+  color: var(--name-blue);
+  font-weight: 700;
+}
+
+/* Touch screens can't hover, so show everything */
+@media (hover: none) {
+  .pj-toc .pj-sub {
+    max-height: none;
+    opacity: 1;
+    padding-top: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pj-toc .pj-sub { transition: none; }
 }
 
 /* ---------- Smaller screens ---------- */
