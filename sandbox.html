@@ -38,8 +38,8 @@
     <h1 class="sr-only">Sandbox</h1>
 
     <!-- One continuous layout. Each tile has a "name · medium" label in its bottom-left corner.
-         Tiles 9 to 11 are placeholders for now: change the text inside <span class="cell-label">.
-         To turn another tile into a gallery, copy any gallery tile below, change its class (t9, t10...),
+         Tiles 10 and 11 are placeholders for now: change the text inside <span class="cell-label">.
+         To turn another tile into a gallery, copy any gallery tile below, change its class (t10, t11),
          and edit data-slides, data-title and data-caption.
          For a different caption on each slide, add data-captions with one caption per slide, separated by |
          For a video with sound, add the word data-sound to the tile (the viewer then shows a sound button) -->
@@ -142,7 +142,18 @@
         <span class="cell-label">A Love Letter to NYC &middot; Adobe Premiere</span>
       </button>
 
-      <div class="cell t9 placeholder"><span class="cell-label">Name &middot; Medium</span></div>
+      <!-- Tile 9: metal1.png is the thumbnail and the first slide, then metal2.png and metal3.png.
+           All three slides share the one caption -->
+      <button class="cell t9 has-photo" type="button"
+              data-gallery
+              data-title="Metal Engravings"
+              data-slides="metal1.png, metal2.png, metal3.png"
+              data-caption="Metal engraving exercise using Photoshop."
+              aria-label="Open gallery: Metal Engravings">
+        <img src="metal1.png" alt="Metal engraving exercise in Photoshop">
+        <span class="cell-label">Metal Engravings &middot; Photoshop</span>
+      </button>
+
       <div class="cell t10 placeholder"><span class="cell-label">Name &middot; Medium</span></div>
       <div class="cell t11 placeholder"><span class="cell-label">Name &middot; Medium</span></div>
     </div>
