@@ -220,6 +220,11 @@
   margin-bottom: 8px;
 }
 
+/* Extra space when a subheading follows a caption */
+.pj-caption + .pj-label {
+  margin-top: 32px;
+}
+
 /* ---------- Sections ---------- */
 
 .pj-section {
