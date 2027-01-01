@@ -298,6 +298,12 @@
   object-fit: cover;
 }
 
+/* KyPiCo square: green gradient */
+.proj-icon.kypico-icon {
+  background: linear-gradient(135deg, #28532B, #B7C78D);
+  border: 0;
+}
+
 .proj-name {
   margin-right: 4px;
   font-size: 17px;

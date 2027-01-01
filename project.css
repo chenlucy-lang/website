@@ -225,6 +225,93 @@
   margin-top: 32px;
 }
 
+/* ---------- Slideshow ---------- */
+
+.pj-slides {
+  aspect-ratio: 16 / 10;
+  background: #fff;
+}
+
+.pj-slide {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;      /* shows each screen in full */
+}
+
+.pj-slide[hidden] {
+  display: none;
+}
+
+.pj-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #666;
+  font-variant-numeric: tabular-nums;
+}
+
+.pj-arrow {
+  width: 30px;
+  height: 30px;
+  font: inherit;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid #d6d6d6;
+  border-radius: 50%;
+}
+
+.pj-arrow:hover {
+  background: #f0f0f0;
+}
+
+.pj-arrow:focus-visible {
+  outline: 2px solid var(--line);
+  outline-offset: 2px;
+}
+
+/* ---------- Takeaway boxes ---------- */
+
+.pj-takeaways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pj-takeaway {
+  padding: 18px 16px;
+  background: #e6efe2;             /* light green fill */
+  border: 1.5px solid #355732;     /* dark green from the logo */
+  border-radius: 4px;
+}
+
+.pj-takeaway h3 {
+  font-size: 14px;
+  font-weight: 500;                /* medium bold */
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.pj-section .pj-takeaway p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+@media (max-width: 500px) {
+  .pj-takeaways {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Space between a caption and the next image */
+.pj-caption + .pj-media-full {
+  margin-top: 28px;
+}
+
 /* ---------- Sections ---------- */
 
 .pj-section {
@@ -290,14 +377,14 @@
   place-items: center;
   aspect-ratio: 1 / 1;
   padding: 10px;
-  background: #fafafa;
-  border: 1px solid #e3e3e3;   /* same border as your work cards */
+  background: #ffe3e3;        /* light pastel red fill */
+  border: 1.5px solid #f29b9b;  /* pastel red outline */
   border-radius: 4px;
   font-size: 12px;
   line-height: 1.35;
   text-align: center;
   text-transform: uppercase;
-  color: #555;
+  color: #7a2323;
 }
 
 @media (max-width: 500px) {

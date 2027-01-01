@@ -55,7 +55,7 @@
             <ul class="pj-sub">
               <li><a href="#branding-problem">The Problem</a></li>
               <li><a href="#branding-process">The Process</a></li>
-              <li><a href="#branding-solution">The Solution</a></li>
+              <li><a href="#branding-solution">The Result</a></li>
               <li><a href="#branding-takeaways">Takeaways</a></li>
             </ul>
           </li>
@@ -73,7 +73,7 @@
     <!-- Center: the case study -->
     <article class="pj-content">
 
-      <h1 class="pj-title">Kyopico</h1>
+      <h1 class="pj-title">KyoPiCo</h1>
 
       <p class="pj-lead">Crisp cucumber, shiso and white plum vinegar. Bright, savory and clean, the way pickles taste in a Kyoto market.</p>
 
@@ -94,11 +94,11 @@
 
       <!-- To use a real image, swap a gray box for:
            <img class="pj-media" src="your-image.jpg" alt="Describe it"> -->
-      <div class="pj-media"></div>
+      <img class="pj-media" src="view.jpg" alt="KyoPiCo artisan pickles">
 
       <section id="context" class="pj-section">
         <h2>Context</h2>
-        <p>Describe the background of the project: who the client or team was, the setting, and why it mattered.</p>
+        <p>KyoPiCo is a small Kyoto artisan pickle startup bringing fresh, traditionally made pickles to the Los Angeles market in small pouches, ideal as an on-the-go snack or side dish. As a research and branding intern, I researched pickle patents extensively, consulted food industry experts on business logistics, and collaborated with the company&rsquo;s chief designer on branding.</p>
       </section>
 
       <section id="problem" class="pj-section">
@@ -118,8 +118,6 @@
           <li>No clear view of progress</li>
           <li>Information chaos</li>
         </ul>
-
-        <div class="pj-media"></div>
       </section>
 
       <section id="process" class="pj-section">
@@ -133,40 +131,86 @@
         <p>I initially imagined a desktop workspace that would bring the entire workflow together. However, I soon realized it would be counterproductive: users would have to learn a completely new system just to do what Google Sheets or Excel could essentially already handle, adding extra steps for no reason.</p>
         <img class="pj-media pj-media-full" src="initial.png" alt="Early design of the desktop workspace, from sketch to wireframe to Figma">
         <p class="pj-caption">My sketch to wireframe to semi high-fidelity design in Figma</p>
+
+        <h3 class="pj-label">Back to the Drawing Board</h3>
+        <p>I went back to drafting non-negotiable features for my tracking tool to really hone in on its functionality.</p>
+        <img class="pj-media pj-media-full" src="nonneg.png" alt="List of non-negotiable features for the tracking tool">
+        <p class="pj-caption">Each requirement is a pass/fail gate, so a tool that misses any one of them is out</p>
       </section>
 
       <section id="solution" class="pj-section">
         <h2>The Solution</h2>
-        <p>Show and describe the final design, and how it solves the problem.</p>
-        <div class="pj-media"></div>
+        <p>A Google Sheets-native extension that lets users publish updates at the push of a button. By consolidating steps that once spanned multiple platforms, this change mailer unites separate workflows in one cohesive system.</p>
+
+        <div class="pj-slideshow" role="region" aria-roledescription="carousel" aria-label="Change mailer demo and screens">
+          <div class="pj-slides">
+          <video class="pj-slide" src="kpdemo.mp4" autoplay loop muted playsinline disablepictureinpicture preload="auto" aria-label="Demo of the change mailer extension"></video>
+          <img class="pj-slide" src="one.png" alt="Change mailer screen 1" hidden>
+          <img class="pj-slide" src="two.png" alt="Change mailer screen 2" hidden>
+          <img class="pj-slide" src="three.png" alt="Change mailer screen 3" hidden>
+          <img class="pj-slide" src="four.png" alt="Change mailer screen 4" hidden>
+          <img class="pj-slide" src="five.png" alt="Change mailer screen 5" hidden>
+          <img class="pj-slide" src="six.png" alt="Change mailer screen 6" hidden>
+          </div>
+          <div class="pj-controls">
+            <button type="button" class="pj-arrow" data-step="-1" aria-label="Previous slide">&larr;</button>
+            <span class="pj-count" aria-live="polite">1 / 7</span>
+            <button type="button" class="pj-arrow" data-step="1" aria-label="Next slide">&rarr;</button>
+          </div>
+        </div>
       </section>
 
       <section id="takeaways" class="pj-section">
         <h2>Takeaways</h2>
-        <p>Share what you learned, what you&rsquo;d do differently, and what happened next.</p>
+        <div class="pj-takeaways">
+          <div class="pj-takeaway">
+            <h3>Leverage Existing Systems</h3>
+            <p>Not every solution requires a brand-new interface or a complete redesign. Sometimes, the most effective approach is to build upon existing systems and make better use of the resources already available.</p>
+          </div>
+          <div class="pj-takeaway">
+            <h3>Design Around Your Workflow</h3>
+            <p>Your product and design decisions should align with your goals. Identify the simplest and most effective way to achieve your desired outcome. The simplest solution isn&rsquo;t always the most obvious, so take the time to understand what you actually need before deciding how to design for it.</p>
+          </div>
+        </div>
       </section>
 
       <section id="branding-problem" class="pj-section">
         <h2 id="branding" class="pj-project">Branding</h2>
         <h2>The Problem</h2>
-        <p>Explain the branding problem you set out to solve.</p>
+        <p>KyoPiCo&rsquo;s branding needs a revamp before publishing. The brand is meant to feel handmade and grassroots, with organic ingredients and the aroma of artisan Kyoto pickles. Instead, the current website feels loud and industrial, more like a fintech brand that could sell anything but pickles.</p>
+        <p>In an age of AI-generated websites and products, KyoPiCo needs to feel genuinely grassroots and made with love. As the first thing people see, the website should reflect that down-to-earth character so they care about the brand.</p>
+        <img class="pj-media pj-media-full" src="ori.jpg" alt="Original KyoPiCo landing page">
+        <p class="pj-caption">Original landing page design, as seen on kyopico.com</p>
       </section>
 
       <section id="branding-process" class="pj-section">
         <h2>The Process</h2>
-        <p>Walk through your research, sketches and design decisions.</p>
-        <div class="pj-media"></div>
+        <p>I annotated the entire website, marking where the branding and design could improve, then created a mood board based on those notes to guide a potential redesign.</p>
+        <img class="pj-media pj-media-full" src="annotation.png" alt="Annotated screenshots of the KyoPiCo website">
+        <p class="pj-caption">Screenshotting segments of the website and labeling all the places where the design needs improvement</p>
+        <img class="pj-media pj-media-full" src="mood.jpg" alt="Mood board for the KyoPiCo redesign">
+        <p class="pj-caption">Mood board based on Japanese zen garden/artisan pickles aesthetics</p>
       </section>
 
       <section id="branding-solution" class="pj-section">
-        <h2>The Solution</h2>
-        <p>Show and describe the final branding.</p>
-        <div class="pj-media"></div>
+        <h2>The Result</h2>
+        <p>The hand-drawn cucumber logo and soft, rounded lettering feel made by a person, showing at a glance that this is a pickle brand specifically. The earthy greens, shiso plum and rice-paper cream evoke fresh ingredients and a grounded, grassroots warmth that the saturated blue and industrial type lacked.</p>
+        <img class="pj-media pj-media-full" src="brand.png" alt="Redesigned KyoPiCo branding guide with logo, lettering and colors">
+        <p class="pj-caption">Redesigned branding guide</p>
       </section>
 
       <section id="branding-takeaways" class="pj-section">
         <h2>Takeaways</h2>
-        <p>Share what you learned from the branding work.</p>
+        <div class="pj-takeaways">
+          <div class="pj-takeaway">
+            <h3>Let the product lead</h3>
+            <p>Design should be specific to the product. The original site looked polished but could have sold anything, while the cucumber, shiso and rice paper cues tie the new direction to KyoPiCo.</p>
+          </div>
+          <div class="pj-takeaway">
+            <h3>&ldquo;Imperfection&rdquo; earns trust</h3>
+            <p>Handmade character builds trust. Imperfect shapes and earthy colors can communicate care and craft, especially when so much online looks computer-generated and uniform.</p>
+          </div>
+        </div>
       </section>
 
     </article>
@@ -215,6 +259,7 @@
   <script src="project.js"></script>
   <script src="footer.js"></script>
   <script src="daynight.js"></script>
+  <script src="slideshow.js"></script>
 
 </body>
 </html>
